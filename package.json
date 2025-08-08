@@ -1,0 +1,68 @@
+{
+  "name": "sedentary-reminder",
+  "version": "1.0.0",
+  "description": "一个帮助您保持健康工作习惯的桌面应用程序，定期提醒您起来活动",
+  "main": "main.js",
+  "homepage": "https://github.com/yourusername/sedentary-reminder",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never",
+    "pack": "electron-builder --dir"
+  },
+  "keywords": [
+    "health", 
+    "reminder", 
+    "sedentary", 
+    "productivity", 
+    "desktop-app",
+    "electron",
+    "wellness",
+    "break-reminder"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/sedentary-reminder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/sedentary-reminder/issues"
+  },
+  "dependencies": {
+    "electron": "^22.0.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "appId": "com.yourname.sedentary-reminder",
+    "productName": "久坐提醒",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "style.css",
+      "renderer.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
