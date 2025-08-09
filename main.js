@@ -1,5 +1,24 @@
-const { app, BrowserWindow, ipcMain, Notification, Tray, Menu, nativeImage } = require('electron');
+// 检查并导入 electron 模块
+let app, BrowserWindow, ipcMain, Notification, Tray, Menu, nativeImage;
+
+try {
+  const electron = require('electron');
+  ({ app, BrowserWindow, ipcMain, Notification, Tray, Menu, nativeImage } = electron);
+  
+  if (!app) {
+    throw new Error('Electron app module not found');
+  }
+} catch (error) {
+  console.log('错误：未找到 electron 模块或模块损坏');
+  console.log('请重新运行：npm install');
+  console.log('错误详情:', error.message);
+  process.exit(1);
+}
+
 const path = require('path');
+
+// 禁用硬件加速以避免GPU相关错误警告
+app.disableHardwareAcceleration();
 
 class SedentaryReminderApp {
   constructor() {

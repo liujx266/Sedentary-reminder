@@ -7,63 +7,106 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>久坐提醒</h1>
-        </header>
-
-        <main>
-            <!-- 主控制面板 -->
-            <div id="main-panel" class="panel">
-                <div class="timer-display">
-                    <div class="time-circle">
-                        <div class="time-text" id="timer-text">00:00</div>
-                        <div class="status-text" id="status-text">未开始</div>
-                    </div>
-                </div>
-
-                <div class="controls">
-                    <button id="start-btn" class="btn btn-primary">开始</button>
-                    <button id="stop-btn" class="btn btn-secondary" disabled>停止</button>
-                    <button id="reset-btn" class="btn btn-secondary">重置</button>
-                </div>
-
-                <div class="settings">
-                    <label for="sit-duration">久坐时间（分钟）：</label>
-                    <input type="number" id="sit-duration" value="50" min="1" max="180">
-                    <button id="apply-settings" class="btn btn-small">应用</button>
-                </div>
+    <div class="app">
+        <!-- 侧边栏 -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>设置</h3>
+                <button class="close-sidebar" id="close-sidebar">×</button>
             </div>
-
-            <!-- 提醒面板 -->
-            <div id="reminder-panel" class="panel hidden">
-                <div class="reminder-content">
-                    <div class="reminder-icon">⏰</div>
-                    <h2>该起来活动了！</h2>
-                    <p>您已经坐了很久，起来走走，保护健康。</p>
+            <div class="sidebar-content">
+                <div class="setting-group">
+                    <label for="sit-duration">久坐时间</label>
+                    <div class="input-group">
+                        <input type="number" id="sit-duration" value="50" min="1" max="180">
+                        <span>分钟</span>
+                    </div>
+                    <button id="apply-settings" class="btn btn-small">应用设置</button>
+                </div>
+                
+                <div class="statistics">
+                    <h3>今日统计</h3>
+                    <div class="stats-compact">
+                        <div class="stat-row">
+                            <span class="stat-icon">🪑</span>
+                            <span class="stat-label">久坐</span>
+                            <span class="stat-value" id="sit-count">1</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-icon">🚶</span>
+                            <span class="stat-label">活动</span>
+                            <span class="stat-value" id="activity-count">0</span>
+                        </div>
+                    </div>
                     
-                    <div class="reminder-actions">
-                        <button id="delay-btn" class="btn btn-warning">推迟10分钟</button>
-                        <button id="activity-btn" class="btn btn-success">我已活动</button>
+                    <div class="health-tip">
+                        <div class="tip-icon">💡</div>
+                        <p>建议每50分钟起来活动5分钟</p>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- 统计面板 -->
-            <div class="statistics">
-                <h3>今日统计</h3>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <div class="stat-value" id="sit-count">0</div>
-                        <div class="stat-label">久坐次数</div>
+        <!-- 主容器 -->
+        <div class="container">
+            <header>
+                <h1>久坐提醒</h1>
+                <button class="settings-btn" id="settings-btn">⚙️</button>
+            </header>
+
+            <main>
+                <!-- 主面板 -->
+                <div id="main-panel" class="panel">
+                    <div class="timer-container">
+                        <div class="progress-ring">
+                            <svg width="200" height="200">
+                                <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+                                <circle class="progress-ring-fill" cx="100" cy="100" r="90" id="progress-circle" />
+                            </svg>
+                            <div class="timer-content">
+                                <div class="time-text" id="timer-text">50:00</div>
+                                <div class="status-text" id="status-text">未开始</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-value" id="activity-count">0</div>
-                        <div class="stat-label">活动次数</div>
+
+                    <div class="main-controls">
+                        <button id="start-btn" class="btn btn-primary btn-large">
+                            <span class="btn-icon">▶️</span>
+                            <span>开始计时</span>
+                        </button>
+                        <div class="secondary-controls">
+                            <button id="stop-btn" class="btn btn-secondary" disabled>暂停</button>
+                            <button id="reset-btn" class="btn btn-secondary">重置</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
+
+                <!-- 提醒面板 -->
+                <div id="reminder-panel" class="panel reminder-panel hidden">
+                    <div class="reminder-content">
+                        <div class="reminder-header">
+                            <div class="reminder-icon">⏰</div>
+                            <h2>该起来活动了！</h2>
+                            <p>您已经坐了很久，起来走走，保护健康。</p>
+                        </div>
+                        
+                        <div class="reminder-countdown">
+                            <div class="countdown-text">将在 <span id="auto-close-timer">30</span> 秒后自动重新开始计时</div>
+                        </div>
+                        
+                        <div class="reminder-actions">
+                            <button id="delay-btn" class="btn btn-warning">
+                                <span>⏱️ 推迟10分钟</span>
+                            </button>
+                            <button id="activity-btn" class="btn btn-success">
+                                <span>✅ 我已活动</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
     </div>
 
     <script src="renderer.js"></script>
